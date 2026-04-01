@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,67 +6,88 @@
 
 @layer base {
   :root {
-    --background: 30 25% 97%;
-    --foreground: 20 20% 15%;
+    /* Windows 2000 color palette */
+    --background: 0 0% 78%;           /* Classic win2k desktop gray #C0C0C0 */
+    --foreground: 0 0% 0%;            /* Black text */
 
-    --card: 30 20% 95%;
-    --card-foreground: 20 20% 15%;
+    --card: 0 0% 78%;
+    --card-foreground: 0 0% 0%;
 
-    --popover: 30 25% 97%;
-    --popover-foreground: 20 20% 15%;
+    --popover: 0 0% 78%;
+    --popover-foreground: 0 0% 0%;
 
-    --primary: 28 60% 45%;
-    --primary-foreground: 30 25% 97%;
+    --primary: 211 100% 31%;          /* Classic Windows blue #003c9b-ish */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 35 30% 88%;
-    --secondary-foreground: 20 20% 15%;
+    --secondary: 0 0% 69%;            /* Slightly darker gray */
+    --secondary-foreground: 0 0% 0%;
 
-    --muted: 30 15% 92%;
-    --muted-foreground: 20 10% 50%;
+    --muted: 0 0% 74%;
+    --muted-foreground: 0 0% 30%;
 
-    --accent: 145 40% 38%;
-    --accent-foreground: 30 25% 97%;
+    --accent: 240 100% 25%;           /* Deep navy accent */
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 30 15% 88%;
-    --input: 30 15% 88%;
-    --ring: 28 60% 45%;
+    --border: 0 0% 50%;
+    --input: 0 0% 100%;
+    --ring: 211 100% 31%;
 
-    --radius: 0.75rem;
+    --radius: 0px;
+
+    /* Win2K special colors */
+    --win-blue: 211 100% 31%;
+    --win-titlebar: 209 100% 33%;
+    --win-gray: 0 0% 78%;             /* #C0C0C0 */
+    --win-white: 0 0% 100%;
+    --win-dark: 0 0% 0%;
+    --win-teal: 180 100% 25%;
+    --win-highlight: 211 100% 50%;    /* Selection blue */
 
     --gold: 42 75% 55%;
-    --gold-foreground: 20 20% 15%;
-    --cream: 38 40% 95%;
-    --dark: 20 25% 12%;
-    --dark-foreground: 30 25% 97%;
+    --gold-foreground: 0 0% 0%;
+    --cream: 0 0% 78%;
+    --dark: 0 0% 10%;
+    --dark-foreground: 0 0% 100%;
 
-    --font-heading: 'Playfair Display', serif;
-    --font-body: 'Lato', sans-serif;
+    /* Win2K bevel colors */
+    --win-light: 0 0% 100%;
+    --win-lighter: 0 0% 90%;
+    --win-shadow: 0 0% 50%;
+    --win-darkest: 0 0% 20%;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 0 0% 78%;
+    --sidebar-foreground: 0 0% 0%;
+    --sidebar-primary: 211 100% 31%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 69%;
+    --sidebar-accent-foreground: 0 0% 0%;
+    --sidebar-border: 0 0% 50%;
+    --sidebar-ring: 211 100% 31%;
   }
 }
 
 @layer base {
   * {
     @apply border-border;
+    box-sizing: border-box;
   }
 
   body {
-    @apply bg-background text-foreground font-body;
+    background-color: #008080; /* Classic Win2K teal desktop */
+    background-image: none;
+    font-family: 'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-size: 11px;
+    color: #000000;
+    margin: 0;
+    padding: 0;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
+    font-family: 'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif;
+    font-weight: bold;
   }
 
   html {
@@ -74,15 +95,249 @@
   }
 }
 
+/* ============================================
+   WINDOWS 2000 UI PRIMITIVES
+   ============================================ */
+
+/* Raised 3D border (button / panel) */
+.win-raised {
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-bottom: 2px solid #808080;
+  border-right: 2px solid #808080;
+  box-shadow: 1px 1px 0px #404040;
+}
+
+/* Sunken 3D border (input / pressed state) */
+.win-sunken {
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-bottom: 2px solid #ffffff;
+  border-right: 2px solid #ffffff;
+  box-shadow: inset 1px 1px 0px #404040;
+}
+
+/* Window chrome / dialog box */
+.win-window {
+  background-color: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-bottom: 2px solid #404040;
+  border-right: 2px solid #404040;
+  box-shadow: 2px 2px 0px #000000;
+}
+
+/* Title bar gradient */
+.win-titlebar {
+  background: linear-gradient(to right, #000080, #1084d0);
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 11px;
+  padding: 3px 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  user-select: none;
+}
+
+/* Classic Win2K button */
+.win-btn {
+  background-color: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-bottom: 2px solid #808080;
+  border-right: 2px solid #808080;
+  padding: 4px 14px;
+  font-family: 'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-decoration: none;
+  color: #000000;
+  min-width: 75px;
+  white-space: nowrap;
+}
+
+.win-btn:hover {
+  background-color: #d4d0c8;
+}
+
+.win-btn:active {
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-bottom: 2px solid #ffffff;
+  border-right: 2px solid #ffffff;
+  padding-top: 5px;
+  padding-left: 15px;
+}
+
+/* Default (blue) button */
+.win-btn-default {
+  border: 2px solid #000080;
+  outline: 2px solid #c0c0c0;
+}
+
+/* Win2K panel / groupbox */
+.win-panel {
+  background-color: #c0c0c0;
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-bottom: 1px solid #ffffff;
+  border-right: 1px solid #ffffff;
+  padding: 8px;
+}
+
+/* Win2K input */
+.win-input {
+  background-color: #ffffff;
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-bottom: 2px solid #ffffff;
+  border-right: 2px solid #ffffff;
+  padding: 3px 5px;
+  font-family: 'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif;
+  font-size: 11px;
+  color: #000000;
+  outline: none;
+  width: 100%;
+}
+
+.win-input:focus {
+  outline: 1px dotted #000000;
+  outline-offset: -2px;
+}
+
+/* Menubar */
+.win-menubar {
+  background-color: #c0c0c0;
+  border-bottom: 1px solid #808080;
+  display: flex;
+  align-items: center;
+  padding: 2px 4px;
+  gap: 2px;
+}
+
+.win-menuitem {
+  padding: 3px 8px;
+  font-size: 11px;
+  font-family: 'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif;
+  cursor: pointer;
+  color: #000000;
+}
+
+.win-menuitem:hover {
+  background-color: #000080;
+  color: #ffffff;
+}
+
+/* Status bar */
+.win-statusbar {
+  background-color: #c0c0c0;
+  border-top: 1px solid #808080;
+  display: flex;
+  padding: 2px 6px;
+  font-size: 11px;
+}
+
+/* Section heading style */
+.win-section-header {
+  background: linear-gradient(to right, #000080, #1084d0);
+  color: #ffffff;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: bold;
+  font-family: 'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif;
+  margin-bottom: 2px;
+}
+
+/* Progress bar */
+.win-progress {
+  background-color: #c0c0c0;
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-bottom: 2px solid #ffffff;
+  border-right: 2px solid #ffffff;
+  height: 16px;
+  padding: 2px;
+  overflow: hidden;
+}
+
+.win-progress-bar {
+  background-color: #000080;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 2px;
+}
+
+/* Blinking cursor */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.win-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Marquee text style */
+.win-marquee-wrap {
+  background-color: #000080;
+  color: #ffff00;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  padding: 3px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-top: 1px solid #0000a0;
+  border-bottom: 1px solid #000060;
+}
+
+/* Tooltip style */
+.win-tooltip {
+  background-color: #ffffcc;
+  border: 1px solid #808080;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-family: 'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif;
+  color: #000000;
+  box-shadow: 1px 1px 0px #000000;
+}
+
+/* Scrollbar style */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+::-webkit-scrollbar-track {
+  background-color: #c0c0c0;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-bottom: 2px solid #808080;
+  border-right: 2px solid #808080;
+}
+::-webkit-scrollbar-button {
+  background-color: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-bottom: 2px solid #808080;
+  border-right: 2px solid #808080;
+  height: 16px;
+  width: 16px;
+}
+
 @layer utilities {
   .font-heading {
-    font-family: var(--font-heading);
+    font-family: 'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif;
   }
   .font-body {
-    font-family: var(--font-body);
-  }
-  .text-gradient-gold {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(var(--gold)), hsl(28, 60%, 55%));
+    font-family: 'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif;
   }
 }

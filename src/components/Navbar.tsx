@@ -1,5 +1,4 @@
-import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { useState } from "react";
 
 const navLinks = [
   { label: "Home", href: "#home" },
@@ -12,35 +11,139 @@ const navLinks = [
 ];
 
 const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
+  const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-dark/95 backdrop-blur-md shadow-lg py-3"
-          : "bg-transparent py-5"
-      }`}
-    >
-      <div className="container mx-auto flex items-center justify-between px-4">
-        <a href="#home" className="font-heading text-2xl md:text-3xl font-bold text-primary-foreground tracking-wide">
-          <span className="text-gold">Royal</span> Breeze
-        </a>
+    <header style={{ position: "sticky", top: 0, zIndex: 50 }}>
+      {/* Title bar style top strip */}
+      <div
+        style={{
+          background: "linear-gradient(to right, #000080, #1084d0)",
+          padding: "3px 8px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          borderBottom: "2px solid #0000a0",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          {/* Window icon placeholder */}
+          <div
+            style={{
+              width: 16,
+              height: 16,
+              background: "#ffff00",
+              border: "1px solid #c0a000",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: "9px",
+              fontWeight: "bold",
+              color: "#000080",
+              flexShrink: 0,
+            }}
+          >
+            R
+          </div>
+          <span
+            style={{
+              color: "#ffffff",
+              fontFamily: "'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif",
+              fontWeight: "bold",
+              fontSize: "11px",
+            }}
+          >
+            Royal Breeze — Bakery &amp; Cafe | Kuthambakkam
+          </span>
+        </div>
+        {/* Window control buttons */}
+        <div style={{ display: "flex", gap: "2px" }}>
+          {["_", "□", "×"].map((c, i) => (
+            <button
+              key={i}
+              aria-label={["Minimize", "Maximize", "Close"][i]}
+              style={{
+                width: 16,
+                height: 14,
+                background: "#c0c0c0",
+                border: "none",
+                borderTop: "1px solid #ffffff",
+                borderLeft: "1px solid #ffffff",
+                borderBottom: "1px solid #808080",
+                borderRight: "1px solid #808080",
+                fontSize: "9px",
+                fontWeight: "bold",
+                cursor: "pointer",
+                lineHeight: 1,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "#000000",
+                padding: 0,
+              }}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+      </div>
 
-        {/* Desktop */}
-        <ul className="hidden lg:flex items-center gap-8">
+      {/* Menu bar */}
+      <nav
+        style={{
+          background: "#c0c0c0",
+          borderBottom: "1px solid #808080",
+          display: "flex",
+          alignItems: "center",
+          padding: "2px 4px",
+          flexWrap: "wrap",
+          gap: "2px",
+        }}
+      >
+        {/* Brand */}
+        <span
+          style={{
+            fontFamily: "'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif",
+            fontWeight: "bold",
+            fontSize: "11px",
+            color: "#000080",
+            marginRight: "12px",
+            paddingRight: "12px",
+            borderRight: "1px solid #808080",
+          }}
+        >
+          <span style={{ color: "#c8a800" }}>Royal</span> Breeze
+        </span>
+
+        {/* Desktop nav links as menu items */}
+        <ul
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "0",
+            listStyle: "none",
+            margin: 0,
+            padding: 0,
+          }}
+        >
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="text-primary-foreground/80 hover:text-gold font-body text-sm uppercase tracking-widest transition-colors duration-300"
+                onMouseEnter={() => setActiveMenu(link.href)}
+                onMouseLeave={() => setActiveMenu(null)}
+                style={{
+                  display: "block",
+                  padding: "3px 10px",
+                  fontFamily: "'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif",
+                  fontSize: "11px",
+                  color: activeMenu === link.href ? "#ffffff" : "#000000",
+                  backgroundColor: activeMenu === link.href ? "#000080" : "transparent",
+                  textDecoration: "none",
+                  cursor: "pointer",
+                  userSelect: "none",
+                }}
               >
                 {link.label}
               </a>
@@ -50,33 +153,111 @@ const Navbar = () => {
 
         {/* Mobile toggle */}
         <button
-          className="lg:hidden text-primary-foreground"
           onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
+          className="lg:hidden"
+          aria-label="Toggle mobile menu"
+          style={{
+            marginLeft: "auto",
+            background: "#c0c0c0",
+            borderTop: "2px solid #ffffff",
+            borderLeft: "2px solid #ffffff",
+            borderBottom: "2px solid #808080",
+            borderRight: "2px solid #808080",
+            padding: "2px 8px",
+            fontSize: "11px",
+            cursor: "pointer",
+            fontFamily: "'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif",
+          }}
         >
-          {mobileOpen ? <X size={28} /> : <Menu size={28} />}
+          {mobileOpen ? "Close" : "Menu ▼"}
         </button>
-      </div>
+      </nav>
 
-      {/* Mobile menu */}
+      {/* Mobile dropdown */}
       {mobileOpen && (
-        <div className="lg:hidden bg-dark/95 backdrop-blur-md">
-          <ul className="flex flex-col items-center gap-6 py-8">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="text-primary-foreground/80 hover:text-gold font-body text-base uppercase tracking-widest transition-colors duration-300"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <div
+          style={{
+            background: "#c0c0c0",
+            borderBottom: "2px solid #808080",
+            borderLeft: "1px solid #808080",
+            borderRight: "1px solid #808080",
+          }}
+        >
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setMobileOpen(false)}
+              style={{
+                display: "block",
+                padding: "6px 16px",
+                fontFamily: "'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif",
+                fontSize: "11px",
+                color: "#000000",
+                textDecoration: "none",
+                borderBottom: "1px solid #d4d0c8",
+              }}
+            >
+              {link.label}
+            </a>
+          ))}
         </div>
       )}
-    </nav>
+
+      {/* Address bar */}
+      <div
+        style={{
+          background: "#c0c0c0",
+          borderBottom: "1px solid #808080",
+          display: "flex",
+          alignItems: "center",
+          padding: "2px 6px",
+          gap: "6px",
+        }}
+      >
+        <span
+          style={{
+            fontSize: "11px",
+            fontFamily: "'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif",
+            color: "#000000",
+            flexShrink: 0,
+          }}
+        >
+          Address:
+        </span>
+        <div
+          style={{
+            flex: 1,
+            background: "#ffffff",
+            borderTop: "2px solid #808080",
+            borderLeft: "2px solid #808080",
+            borderBottom: "2px solid #ffffff",
+            borderRight: "2px solid #ffffff",
+            padding: "1px 6px",
+            fontSize: "11px",
+            fontFamily: "'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif",
+            color: "#000080",
+          }}
+        >
+          C:\RoyalBreeze\Welcome.htm
+        </div>
+        <button
+          style={{
+            background: "#c0c0c0",
+            borderTop: "2px solid #ffffff",
+            borderLeft: "2px solid #ffffff",
+            borderBottom: "2px solid #808080",
+            borderRight: "2px solid #808080",
+            padding: "1px 10px",
+            fontSize: "11px",
+            cursor: "pointer",
+            fontFamily: "'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif",
+          }}
+        >
+          Go
+        </button>
+      </div>
+    </header>
   );
 };
 

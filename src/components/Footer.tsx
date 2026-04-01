@@ -1,66 +1,248 @@
-import { Instagram, Facebook, Twitter, MapPin } from "lucide-react";
-
 const Footer = () => (
-  <footer className="bg-dark text-dark-foreground py-16">
-    <div className="container mx-auto px-4">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-5xl mx-auto">
-        {/* Brand */}
-        <div>
-          <h3 className="font-heading text-2xl font-bold mb-4">
-            <span className="text-gold">Royal</span> Breeze
-          </h3>
-          <p className="text-dark-foreground/60 font-body text-sm leading-relaxed">
-            Your favorite destination for fresh juices, snacks, burgers, and the best chai in Kuthambakkam.
-          </p>
-          <div className="flex gap-4 mt-6">
-            {[Instagram, Facebook, Twitter].map((Icon, i) => (
+  <footer style={{ background: "#008080", padding: "16px" }}>
+    <div style={{ maxWidth: 960, margin: "0 auto" }}>
+      {/* Taskbar-style footer */}
+      <div style={{
+        background: "#c0c0c0",
+        borderTop: "2px solid #ffffff",
+        borderLeft: "2px solid #ffffff",
+        borderBottom: "2px solid #404040",
+        borderRight: "2px solid #404040",
+        boxShadow: "2px 2px 0px #000000",
+      }}>
+        {/* Title bar */}
+        <div style={{
+          background: "linear-gradient(to right, #000080, #1084d0)",
+          padding: "3px 6px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}>
+          <span style={{
+            color: "#ffffff",
+            fontWeight: "bold",
+            fontSize: "11px",
+            fontFamily: "'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif",
+          }}>
+            Royal Breeze — Bakery &amp; Cafe
+          </span>
+          <div style={{ display: "flex", gap: "2px" }}>
+            {["_", "□", "×"].map((c, i) => (
+              <button key={i} aria-label={["Minimize", "Maximize", "Close"][i]}
+                style={{
+                  width: 16, height: 14, background: "#c0c0c0", border: "none",
+                  borderTop: "1px solid #ffffff", borderLeft: "1px solid #ffffff",
+                  borderBottom: "1px solid #808080", borderRight: "1px solid #808080",
+                  fontSize: "9px", fontWeight: "bold", cursor: "pointer", padding: 0, color: "#000000",
+                }}>{c}</button>
+            ))}
+          </div>
+        </div>
+
+        {/* Footer content */}
+        <div style={{ padding: "12px", display: "flex", gap: "12px", flexWrap: "wrap" }}>
+          {/* Brand */}
+          <div style={{ flex: "1 1 180px" }}>
+            <div style={{
+              background: "linear-gradient(to right, #000080, #1084d0)",
+              padding: "3px 8px",
+              marginBottom: "8px",
+              fontSize: "11px",
+              fontWeight: "bold",
+              fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+              color: "#ffffff",
+            }}>
+              <span style={{ color: "#ffff00" }}>Royal</span> Breeze
+            </div>
+            <p style={{
+              fontSize: "10px",
+              fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+              color: "#000000",
+              lineHeight: 1.5,
+              marginBottom: "8px",
+            }}>
+              Your favorite destination for fresh juices, snacks, burgers, and the best chai in Kuthambakkam.
+            </p>
+            {/* Social as win-buttons */}
+            <div style={{ display: "flex", gap: "4px" }}>
+              {["IG", "FB", "TW"].map((s) => (
+                <a
+                  key={s}
+                  href="#"
+                  aria-label={s}
+                  style={{
+                    background: "#c0c0c0",
+                    borderTop: "2px solid #ffffff",
+                    borderLeft: "2px solid #ffffff",
+                    borderBottom: "2px solid #808080",
+                    borderRight: "2px solid #808080",
+                    padding: "2px 8px",
+                    fontSize: "10px",
+                    fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+                    cursor: "pointer",
+                    textDecoration: "none",
+                    color: "#000000",
+                    display: "inline-block",
+                  }}
+                >
+                  {s}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Divider */}
+          <div style={{
+            width: "1px",
+            background: "#808080",
+            alignSelf: "stretch",
+            margin: "0 4px",
+          }} />
+
+          {/* Quick Links */}
+          <div style={{ flex: "1 1 140px" }}>
+            <div style={{
+              background: "linear-gradient(to right, #000080, #1084d0)",
+              padding: "3px 8px",
+              marginBottom: "8px",
+              fontSize: "11px",
+              fontWeight: "bold",
+              fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+              color: "#ffffff",
+            }}>
+              Quick Links
+            </div>
+            <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+              {["Home", "Menu", "Gallery", "About", "Contact"].map((link) => (
+                <li key={link} style={{ marginBottom: "2px" }}>
+                  <a
+                    href={`#${link.toLowerCase()}`}
+                    style={{
+                      fontSize: "11px",
+                      fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+                      color: "#000080",
+                      textDecoration: "underline",
+                      cursor: "pointer",
+                    }}
+                  >
+                    {link}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Divider */}
+          <div style={{
+            width: "1px",
+            background: "#808080",
+            alignSelf: "stretch",
+            margin: "0 4px",
+          }} />
+
+          {/* Visit Us */}
+          <div style={{ flex: "1 1 180px" }}>
+            <div style={{
+              background: "linear-gradient(to right, #000080, #1084d0)",
+              padding: "3px 8px",
+              marginBottom: "8px",
+              fontSize: "11px",
+              fontWeight: "bold",
+              fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+              color: "#ffffff",
+            }}>
+              Visit Us
+            </div>
+            <div style={{
+              background: "#ffffff",
+              borderTop: "1px solid #808080",
+              borderLeft: "1px solid #808080",
+              borderBottom: "1px solid #ffffff",
+              borderRight: "1px solid #ffffff",
+              padding: "6px 8px",
+              fontSize: "10px",
+              fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+              lineHeight: 1.7,
+              color: "#000000",
+            }}>
+              <div>Kuthambakkam, Chennai, Tamil Nadu</div>
+              <div>Mon – Sun: 9:00 AM – 11:00 PM</div>
+              <div>Phone: +91 98765 43210</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Taskbar */}
+        <div style={{
+          background: "#c0c0c0",
+          borderTop: "2px solid #ffffff",
+          padding: "4px 8px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "8px",
+          flexWrap: "wrap",
+        }}>
+          {/* Start button */}
+          <button
+            style={{
+              background: "#c0c0c0",
+              borderTop: "2px solid #ffffff",
+              borderLeft: "2px solid #ffffff",
+              borderBottom: "2px solid #808080",
+              borderRight: "2px solid #808080",
+              padding: "2px 10px",
+              fontSize: "11px",
+              fontWeight: "bold",
+              fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              gap: "4px",
+            }}
+          >
+            <span style={{ fontSize: "10px" }}>▶</span> Start
+          </button>
+
+          {/* App icons */}
+          <div style={{ display: "flex", gap: "4px", flex: 1, flexWrap: "wrap" }}>
+            {["Menu", "Drinks", "Gallery", "Contact"].map((app) => (
               <a
-                key={i}
-                href="#"
-                className="w-10 h-10 rounded-full border border-dark-foreground/20 flex items-center justify-center hover:bg-gold hover:border-gold hover:text-gold-foreground transition-all duration-300"
-                aria-label="Social media"
+                key={app}
+                href={`#${app.toLowerCase()}`}
+                style={{
+                  background: "#c0c0c0",
+                  borderTop: "1px solid #d4d0c8",
+                  borderLeft: "1px solid #d4d0c8",
+                  borderBottom: "1px solid #808080",
+                  borderRight: "1px solid #808080",
+                  padding: "2px 10px",
+                  fontSize: "10px",
+                  fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+                  cursor: "pointer",
+                  textDecoration: "none",
+                  color: "#000000",
+                  display: "inline-block",
+                }}
               >
-                <Icon size={16} />
+                {app}
               </a>
             ))}
           </div>
-        </div>
 
-        {/* Quick Links */}
-        <div>
-          <h4 className="font-heading text-lg font-semibold mb-4">Quick Links</h4>
-          <ul className="space-y-3">
-            {["Home", "Menu", "Gallery", "About", "Contact"].map((link) => (
-              <li key={link}>
-                <a
-                  href={`#${link.toLowerCase()}`}
-                  className="text-dark-foreground/60 hover:text-gold font-body text-sm transition-colors duration-300"
-                >
-                  {link}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Contact */}
-        <div>
-          <h4 className="font-heading text-lg font-semibold mb-4">Visit Us</h4>
-          <div className="space-y-3 text-dark-foreground/60 font-body text-sm">
-            <p className="flex items-start gap-2">
-              <MapPin size={16} className="text-gold mt-0.5 flex-shrink-0" />
-              Kuthambakkam, Chennai, Tamil Nadu
-            </p>
-            <p>Mon – Sun: 9:00 AM – 11:00 PM</p>
-            <p>Phone: +91 98765 43210</p>
+          {/* Clock */}
+          <div style={{
+            borderTop: "1px solid #808080",
+            borderLeft: "1px solid #808080",
+            borderBottom: "1px solid #ffffff",
+            borderRight: "1px solid #ffffff",
+            padding: "2px 8px",
+            fontSize: "10px",
+            fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+          }}>
+            © 2026 Royal Breeze
           </div>
         </div>
-      </div>
-
-      <div className="border-t border-dark-foreground/10 mt-12 pt-8 text-center">
-        <p className="text-dark-foreground/40 font-body text-xs uppercase tracking-wider">
-          © 2026 Royal Breeze. All rights reserved.
-        </p>
       </div>
     </div>
   </footer>

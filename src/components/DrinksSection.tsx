@@ -1,5 +1,3 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
 import milkshake from "@/assets/menu-milkshake.jpg";
 import mocktail from "@/assets/menu-mocktail.jpg";
 import juice from "@/assets/menu-juice.jpg";
@@ -11,53 +9,168 @@ const drinks = [
 ];
 
 const DrinksSection = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
-
   return (
-    <section id="drinks" className="py-24 bg-muted" ref={ref}>
-      <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-16"
-        >
-          <p className="text-gold font-body text-sm uppercase tracking-[0.3em] mb-3">Refreshing & Chilled</p>
-          <h2 className="font-heading text-4xl md:text-5xl font-bold text-foreground">Best Selling Drinks</h2>
-          <div className="w-20 h-1 bg-gold mx-auto mt-4 rounded-full" />
-        </motion.div>
+    <section id="drinks" style={{ background: "#008080", padding: "16px" }}>
+      <div style={{ maxWidth: 960, margin: "0 auto" }}>
+        <div style={{
+          background: "#c0c0c0",
+          borderTop: "2px solid #ffffff",
+          borderLeft: "2px solid #ffffff",
+          borderBottom: "2px solid #404040",
+          borderRight: "2px solid #404040",
+          boxShadow: "2px 2px 0px #000000",
+        }}>
+          {/* Title bar */}
+          <div style={{
+            background: "linear-gradient(to right, #000080, #1084d0)",
+            padding: "3px 6px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            color: "#ffffff",
+            fontWeight: "bold",
+            fontSize: "11px",
+            fontFamily: "'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif",
+          }}>
+            <span>Best Selling Drinks — Refreshing &amp; Chilled</span>
+            <div style={{ display: "flex", gap: "2px" }}>
+              {["_", "□", "×"].map((c, i) => (
+                <button key={i} aria-label={["Minimize", "Maximize", "Close"][i]}
+                  style={{
+                    width: 16, height: 14, background: "#c0c0c0",
+                    border: "none",
+                    borderTop: "1px solid #ffffff", borderLeft: "1px solid #ffffff",
+                    borderBottom: "1px solid #808080", borderRight: "1px solid #808080",
+                    fontSize: "9px", fontWeight: "bold",
+                    cursor: "pointer", padding: 0, color: "#000000",
+                  }}>{c}</button>
+              ))}
+            </div>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {drinks.map((item, i) => (
-            <motion.div
-              key={item.name}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={inView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.15 }}
-              className="group relative bg-card rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500"
-            >
-              <div className="relative overflow-hidden h-64">
-                <img
-                  src={item.img}
-                  alt={item.name}
-                  loading="lazy"
-                  width={640}
-                  height={640}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-dark/60 to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4">
-                  <h3 className="font-heading text-xl font-bold text-dark-foreground">{item.name}</h3>
-                  <p className="text-dark-foreground/70 text-sm mt-1">{item.desc}</p>
+          {/* Toolbar */}
+          <div style={{
+            background: "#c0c0c0",
+            borderBottom: "1px solid #808080",
+            padding: "3px 8px",
+            display: "flex",
+            alignItems: "center",
+            gap: "6px",
+          }}>
+            <span style={{
+              fontSize: "10px",
+              fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+              color: "#000080",
+              fontWeight: "bold",
+            }}>
+              ◄ Drinks Menu — Fresh Daily ►
+            </span>
+          </div>
+
+          {/* Drinks grid */}
+          <div style={{ padding: "12px" }}>
+            <div style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+              gap: "12px",
+            }}>
+              {drinks.map((item) => (
+                <div key={item.name} style={{
+                  background: "#c0c0c0",
+                  borderTop: "2px solid #ffffff",
+                  borderLeft: "2px solid #ffffff",
+                  borderBottom: "2px solid #404040",
+                  borderRight: "2px solid #404040",
+                  boxShadow: "1px 1px 0px #000000",
+                }}>
+                  {/* Card titlebar */}
+                  <div style={{
+                    background: "linear-gradient(to right, #000080, #1084d0)",
+                    padding: "2px 6px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                  }}>
+                    <span style={{
+                      color: "#ffffff",
+                      fontSize: "10px",
+                      fontWeight: "bold",
+                      fontFamily: "'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif",
+                    }}>{item.name}</span>
+                    <span style={{
+                      background: "#008000",
+                      color: "#ffffff",
+                      fontSize: "9px",
+                      padding: "0 4px",
+                      fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+                    }}>Fresh Daily</span>
+                  </div>
+
+                  {/* Image */}
+                  <div style={{
+                    borderTop: "2px solid #808080",
+                    borderLeft: "2px solid #808080",
+                    borderBottom: "2px solid #ffffff",
+                    borderRight: "2px solid #ffffff",
+                    margin: "8px",
+                    height: 180,
+                    overflow: "hidden",
+                  }}>
+                    <img
+                      src={item.img}
+                      alt={item.name}
+                      loading="lazy"
+                      style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                    />
+                  </div>
+
+                  {/* Details */}
+                  <div style={{ padding: "4px 8px 8px" }}>
+                    <p style={{
+                      fontSize: "11px",
+                      fontFamily: "'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif",
+                      color: "#000000",
+                      marginBottom: "8px",
+                      lineHeight: 1.5,
+                    }}>{item.desc}</p>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                      <span style={{
+                        fontWeight: "bold",
+                        fontSize: "13px",
+                        color: "#000080",
+                        fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+                      }}>{item.price}</span>
+                      <button style={{
+                        background: "#c0c0c0",
+                        borderTop: "2px solid #ffffff",
+                        borderLeft: "2px solid #ffffff",
+                        borderBottom: "2px solid #808080",
+                        borderRight: "2px solid #808080",
+                        padding: "3px 12px",
+                        fontSize: "11px",
+                        fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+                        cursor: "pointer",
+                      }}>Order</button>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <div className="p-4 flex justify-between items-center">
-                <span className="text-gold font-heading font-bold text-xl">{item.price}</span>
-                <span className="text-xs text-muted-foreground uppercase tracking-wider">Fresh Daily</span>
-              </div>
-            </motion.div>
-          ))}
+              ))}
+            </div>
+          </div>
+
+          {/* Status */}
+          <div style={{
+            background: "#c0c0c0",
+            borderTop: "1px solid #808080",
+            padding: "2px 6px",
+            fontSize: "10px",
+            fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+            display: "flex",
+            gap: "12px",
+          }}>
+            <span>3 items</span>
+            <span>Freshly prepared on order</span>
+          </div>
         </div>
       </div>
     </section>
