@@ -9,15 +9,17 @@ import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
 const Index = () => (
-  <div className="min-h-screen">
+  <div style={{ minHeight: "100vh", background: "#008080" }}>
     <Navbar />
-    <HeroSection />
-    <MenuSection />
-    <DrinksSection />
-    <GallerySection />
-    <ReviewsSection />
-    <AboutSection />
-    <ContactSection />
+    <main style={{ background: "#008080", padding: "8px 0" }}>
+      <HeroSection />
+      <MenuSection />
+      <DrinksSection />
+      <GallerySection />
+      <ReviewsSection />
+      <AboutSection />
+      <ContactSection />
+    </main>
     <Footer />
   </div>
 );

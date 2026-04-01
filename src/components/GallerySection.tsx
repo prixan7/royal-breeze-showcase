@@ -1,6 +1,4 @@
-import { motion, useInView, AnimatePresence } from "framer-motion";
-import { useRef, useState } from "react";
-import { X } from "lucide-react";
+import { useState } from "react";
 import shopExterior from "@/assets/shop-exterior.png";
 import shopInterior from "@/assets/shop-interior.png";
 import menuBurger from "@/assets/menu-burger.jpg";
@@ -18,81 +16,279 @@ const images = [
 ];
 
 const GallerySection = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
   const [lightbox, setLightbox] = useState<number | null>(null);
 
   return (
     <>
-      <section id="gallery" className="py-24 bg-background" ref={ref}>
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7 }}
-            className="text-center mb-16"
-          >
-            <p className="text-gold font-body text-sm uppercase tracking-[0.3em] mb-3">Visual Tour</p>
-            <h2 className="font-heading text-4xl md:text-5xl font-bold text-foreground">Our Gallery</h2>
-            <div className="w-20 h-1 bg-gold mx-auto mt-4 rounded-full" />
-          </motion.div>
+      <section id="gallery" style={{ background: "#008080", padding: "16px" }}>
+        <div style={{ maxWidth: 960, margin: "0 auto" }}>
+          <div style={{
+            background: "#c0c0c0",
+            borderTop: "2px solid #ffffff",
+            borderLeft: "2px solid #ffffff",
+            borderBottom: "2px solid #404040",
+            borderRight: "2px solid #404040",
+            boxShadow: "2px 2px 0px #000000",
+          }}>
+            {/* Title bar */}
+            <div style={{
+              background: "linear-gradient(to right, #000080, #1084d0)",
+              padding: "3px 6px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}>
+              <span style={{
+                color: "#ffffff",
+                fontWeight: "bold",
+                fontSize: "11px",
+                fontFamily: "'MS Sans Serif', 'Segoe UI', Tahoma, Arial, sans-serif",
+              }}>
+                Our Gallery — Visual Tour
+              </span>
+              <div style={{ display: "flex", gap: "2px" }}>
+                {["_", "□", "×"].map((c, i) => (
+                  <button key={i} aria-label={["Minimize", "Maximize", "Close"][i]}
+                    style={{
+                      width: 16, height: 14, background: "#c0c0c0", border: "none",
+                      borderTop: "1px solid #ffffff", borderLeft: "1px solid #ffffff",
+                      borderBottom: "1px solid #808080", borderRight: "1px solid #808080",
+                      fontSize: "9px", fontWeight: "bold", cursor: "pointer", padding: 0, color: "#000000",
+                    }}>{c}</button>
+                ))}
+              </div>
+            </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
-            {images.map((img, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={inView ? { opacity: 1, scale: 1 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="relative overflow-hidden rounded-xl cursor-pointer group aspect-square"
-                onClick={() => setLightbox(i)}
-              >
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-dark/0 group-hover:bg-dark/40 transition-all duration-300 flex items-center justify-center">
-                  <span className="text-dark-foreground opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-body text-sm uppercase tracking-wider">
-                    View
-                  </span>
-                </div>
-              </motion.div>
-            ))}
+            {/* Toolbar */}
+            <div style={{
+              background: "#c0c0c0",
+              borderBottom: "1px solid #808080",
+              display: "flex",
+              padding: "2px 4px",
+              gap: "2px",
+            }}>
+              {["File", "View", "Favorites", "Help"].map((m) => (
+                <span key={m} style={{
+                  padding: "2px 8px",
+                  fontSize: "11px",
+                  fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+                  cursor: "pointer",
+                }}>{m}</span>
+              ))}
+              <span style={{
+                marginLeft: "auto",
+                fontSize: "10px",
+                fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+                padding: "2px 8px",
+                color: "#808080",
+              }}>
+                {images.length} photo(s)
+              </span>
+            </div>
+
+            {/* Grid */}
+            <div style={{ padding: "12px" }}>
+              <div style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))",
+                gap: "8px",
+              }}>
+                {images.map((img, i) => (
+                  <div
+                    key={i}
+                    onClick={() => setLightbox(i)}
+                    title={`Click to view: ${img.alt}`}
+                    style={{
+                      cursor: "pointer",
+                      background: "#c0c0c0",
+                      borderTop: "2px solid #ffffff",
+                      borderLeft: "2px solid #ffffff",
+                      borderBottom: "2px solid #404040",
+                      borderRight: "2px solid #404040",
+                      padding: "4px",
+                    }}
+                  >
+                    <div style={{
+                      borderTop: "2px solid #808080",
+                      borderLeft: "2px solid #808080",
+                      borderBottom: "2px solid #ffffff",
+                      borderRight: "2px solid #ffffff",
+                      height: 130,
+                      overflow: "hidden",
+                    }}>
+                      <img
+                        src={img.src}
+                        alt={img.alt}
+                        loading="lazy"
+                        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                      />
+                    </div>
+                    <div style={{
+                      fontSize: "10px",
+                      fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+                      color: "#000000",
+                      padding: "3px 2px 0",
+                      textOverflow: "ellipsis",
+                      overflow: "hidden",
+                      whiteSpace: "nowrap",
+                    }}>
+                      {img.alt}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Status */}
+            <div style={{
+              background: "#c0c0c0",
+              borderTop: "1px solid #808080",
+              padding: "2px 6px",
+              fontSize: "10px",
+              fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+              display: "flex",
+              gap: "12px",
+            }}>
+              <span>{images.length} object(s)</span>
+              <span>Click any photo to enlarge</span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Lightbox */}
-      <AnimatePresence>
-        {lightbox !== null && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-dark/90 flex items-center justify-center p-4"
-            onClick={() => setLightbox(null)}
+      {/* Win2K dialog-style lightbox */}
+      {lightbox !== null && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 100,
+            background: "rgba(0,0,0,0.7)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "16px",
+          }}
+          onClick={() => setLightbox(null)}
+        >
+          <div
+            style={{
+              background: "#c0c0c0",
+              borderTop: "2px solid #ffffff",
+              borderLeft: "2px solid #ffffff",
+              borderBottom: "2px solid #404040",
+              borderRight: "2px solid #404040",
+              boxShadow: "4px 4px 0px #000000",
+              maxWidth: "90vw",
+            }}
+            onClick={(e) => e.stopPropagation()}
           >
-            <button
-              className="absolute top-6 right-6 text-dark-foreground hover:text-gold transition-colors"
-              onClick={() => setLightbox(null)}
-              aria-label="Close lightbox"
-            >
-              <X size={32} />
-            </button>
-            <motion.img
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              src={images[lightbox].src}
-              alt={images[lightbox].alt}
-              className="max-w-full max-h-[85vh] object-contain rounded-lg"
-              onClick={(e) => e.stopPropagation()}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {/* Lightbox title bar */}
+            <div style={{
+              background: "linear-gradient(to right, #000080, #1084d0)",
+              padding: "3px 6px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}>
+              <span style={{
+                color: "#ffffff",
+                fontWeight: "bold",
+                fontSize: "11px",
+                fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+              }}>
+                Image Viewer — {images[lightbox].alt}
+              </span>
+              <button
+                onClick={() => setLightbox(null)}
+                aria-label="Close"
+                style={{
+                  width: 16, height: 14, background: "#c0c0c0", border: "none",
+                  borderTop: "1px solid #ffffff", borderLeft: "1px solid #ffffff",
+                  borderBottom: "1px solid #808080", borderRight: "1px solid #808080",
+                  fontSize: "9px", fontWeight: "bold", cursor: "pointer", padding: 0, color: "#000000",
+                }}
+              >
+                ×
+              </button>
+            </div>
+
+            {/* Image */}
+            <div style={{ padding: "8px" }}>
+              <div style={{
+                borderTop: "2px solid #808080",
+                borderLeft: "2px solid #808080",
+                borderBottom: "2px solid #ffffff",
+                borderRight: "2px solid #ffffff",
+              }}>
+                <img
+                  src={images[lightbox].src}
+                  alt={images[lightbox].alt}
+                  style={{ display: "block", maxWidth: "80vw", maxHeight: "70vh", objectFit: "contain" }}
+                />
+              </div>
+            </div>
+
+            {/* Nav buttons */}
+            <div style={{
+              padding: "4px 8px 8px",
+              display: "flex",
+              justifyContent: "center",
+              gap: "8px",
+            }}>
+              <button
+                onClick={() => setLightbox((l) => (l! - 1 + images.length) % images.length)}
+                style={{
+                  background: "#c0c0c0",
+                  borderTop: "2px solid #ffffff",
+                  borderLeft: "2px solid #ffffff",
+                  borderBottom: "2px solid #808080",
+                  borderRight: "2px solid #808080",
+                  padding: "3px 14px",
+                  fontSize: "11px",
+                  fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+                  cursor: "pointer",
+                }}
+              >
+                &lt; Back
+              </button>
+              <button
+                onClick={() => setLightbox(null)}
+                style={{
+                  background: "#c0c0c0",
+                  borderTop: "2px solid #ffffff",
+                  borderLeft: "2px solid #ffffff",
+                  borderBottom: "2px solid #808080",
+                  borderRight: "2px solid #808080",
+                  padding: "3px 14px",
+                  fontSize: "11px",
+                  fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+                  cursor: "pointer",
+                  outline: "2px solid #000080",
+                }}
+              >
+                Close
+              </button>
+              <button
+                onClick={() => setLightbox((l) => (l! + 1) % images.length)}
+                style={{
+                  background: "#c0c0c0",
+                  borderTop: "2px solid #ffffff",
+                  borderLeft: "2px solid #ffffff",
+                  borderBottom: "2px solid #808080",
+                  borderRight: "2px solid #808080",
+                  padding: "3px 14px",
+                  fontSize: "11px",
+                  fontFamily: "'MS Sans Serif', Tahoma, Arial, sans-serif",
+                  cursor: "pointer",
+                }}
+              >
+                Next &gt;
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 };
